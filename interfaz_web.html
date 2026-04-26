@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Soporte Técnico IA</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #ffeef5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.caja {
+    width: 420px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(255, 182, 193, 0.4);
+}
+
+h3 {
+    text-align: center;
+    color: #d63384;
+    margin-bottom: 15px;
+}
+
+#chat {
+    height: 320px;
+    overflow-y: auto;
+    border: 1px solid #ffd6e7;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #fff7fa;
+    border-radius: 8px;
+}
+
+.usuario {
+    text-align: right;
+    color: #6f42c1;
+    margin: 5px 0;
+}
+
+.bot {
+    text-align: left;
+    color: #198754;
+    margin: 5px 0;
+}
+
+input {
+    width: 70%;
+    padding: 10px;
+    border: 1px solid #ffd6e7;
+    border-radius: 6px;
+}
+
+button {
+    width: 25%;
+    padding: 10px;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff85c1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="caja">
+
+    <h3>Soporte Técnico IA</h3>
+
+    <div id="chat"></div>
+
+    <input type="text" id="texto" placeholder="Hola! ¿Cual es tu problema?">
+    <button onclick="enviar()">Enviar</button>
+</div>
+
+<script>
+async function enviar() {
+    let input = document.getElementById("texto");
+    let texto = input.value;
+
+    if (!texto) return;
+
+    agregar("Tú: " + texto, "usuario");
+
+    let res = await fetch("http://127.0.0.1:8000/chat?pregunta=" + encodeURIComponent(texto));
+    let data = await res.json();
+
+    agregar("Bot: " + data.respuesta, "bot");
+
+    input.value = "";
+}
+
+function agregar(texto, clase) {
+    let chat = document.getElementById("chat");
+    let div = document.createElement("div");
+    div.className = clase;
+    div.textContent = texto;
+    chat.appendChild(div);
+}
+</script>
+
+</body>
+</html>
